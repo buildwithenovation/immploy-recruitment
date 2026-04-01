@@ -1,0 +1,231 @@
+// styles/components/_footer.scss
+
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.footer {
+  background-color: v.$bg-footer;
+  color: v.$white;
+  font-size: v.$font-size-sm;
+}
+
+// ── Top ───────────────────────────────────────────────
+.footer__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+  padding: 3.5rem v.$padding-x 3rem;
+  flex-wrap: wrap;
+}
+
+// ── Brand ─────────────────────────────────────────────
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 200px;
+  flex: 0 0 auto;
+}
+
+.footer__logo-placeholder {
+  width: 120px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.footer__contact-link {
+  color: v.$white;
+  font-size: v.$font-size-sm;
+  font-weight: 500;
+  transition: color v.$transition;
+
+  &:hover {
+    color: v.$text-muted;
+  }
+}
+
+// ── Socials ───────────────────────────────────────────
+.footer__socials {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.footer__social-icon {
+  @include m.flex-center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: v.$white;
+  transition: background-color v.$transition, transform v.$transition;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    transform: translateY(-2px);
+  }
+}
+
+// ── Nav columns ───────────────────────────────────────
+.footer__nav-columns {
+  display: flex;
+  gap: 3rem;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.footer__column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 120px;
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+}
+
+.footer__column-title {
+  font-size: v.$font-size-base;
+  font-weight: 600;
+  color: v.$white;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.01em;
+}
+
+.footer__column-link {
+  color: v.$text-muted;
+  font-size: v.$font-size-sm;
+  transition: color v.$transition;
+
+  &:hover {
+    color: v.$white;
+  }
+}
+
+// ── Newsletter ────────────────────────────────────────
+.footer__newsletter {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 0.25rem;
+}
+
+.footer__subscribe-form {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  padding: 0.3rem 0.3rem 0.3rem 1.25rem;
+  gap: 0.5rem;
+}
+
+.footer__email-input {
+  background: none;
+  border: none;
+  outline: none;
+  color: v.$white;
+  font-size: v.$font-size-sm;
+  width: 200px;
+  font-family: inherit;
+
+  &::placeholder {
+    color: v.$text-muted;
+  }
+}
+
+.footer__subscribe-btn {
+  @include m.pill-btn(v.$white, #1a1a1a);
+  font-size: v.$font-size-sm;
+  font-weight: 600;
+  padding: 0.55rem 1.35rem;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: #e8e8e8;
+  }
+}
+
+// ── Bottom ────────────────────────────────────────────
+.footer__bottom {
+  @include m.flex-between;
+  padding: 1.25rem v.$padding-x;
+  border-top: 1px solid v.$border;
+  background-color: v.$bg-footer-bottom;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer__copyright {
+  color: v.$text-muted;
+  font-size: v.$font-size-xs;
+}
+
+.footer__legal {
+  display: flex;
+  gap: 2rem;
+}
+
+.footer__legal-link {
+  color: v.$text-muted;
+  font-size: v.$font-size-xs;
+  transition: color v.$transition;
+
+  &:hover {
+    color: v.$white;
+  }
+}
+
+// ── Responsive ────────────────────────────────────────
+@include m.respond-to('md') {
+  .footer__top {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .footer__nav-columns {
+    gap: 2rem;
+  }
+
+  .footer__email-input {
+    width: 150px;
+  }
+}
+
+@include m.respond-to('sm') {
+  .footer__top {
+    padding: 2rem v.$padding-x-sm;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem v.$padding-x-sm;
+  }
+
+  .footer__nav-columns {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .footer__subscribe-form {
+    flex-direction: column;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    align-items: stretch;
+  }
+
+  .footer__email-input {
+    width: 100%;
+  }
+
+  .footer__subscribe-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

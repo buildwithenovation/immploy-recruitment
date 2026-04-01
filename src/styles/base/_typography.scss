@@ -1,0 +1,23 @@
+// styles/base/_typography.scss
+
+@use '../abstracts/variables' as v;
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: v.$font-base;
+  font-size: v.$font-size-base;
+  color: v.$white;
+  background-color: v.$bg-dark;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
