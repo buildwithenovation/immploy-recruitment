@@ -4,7 +4,9 @@
 // ── Section ───────────────────────────────────────────
 .hero {
   position: relative;
-  min-height: calc(100vh - var(--header-height, 64px));
+  // min-height: calc(100vh - var(--header-height, 64px));
+  height: 100dvh;
+  min-height: 100svh;  
   background-color: #333333;
   display: flex;
   align-items: center;
@@ -13,28 +15,33 @@
   padding: 6rem v.$padding-x 8rem;
 }
 
-// ── Background triangle shape ─────────────────────────
-.hero__bg-shape {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -60%);
-  width: min(680px, 90vw);
-  aspect-ratio: 1 / 1;
-  background: rgba(0, 0, 0, 0.35);
-  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-  pointer-events: none;
-  border-radius: 8px;
-}
-
-// ── Dot grid overlay ──────────────────────────────────
-.hero__dot-grid {
+.hero__bg {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, rgba(255,255,255,0.12) 1px, transparent 1px);
-  background-size: 36px 36px;
-  pointer-events: none;
 }
+
+// ── Background triangle shape ─────────────────────────
+// .hero__bg-shape {
+//   position: absolute;
+//   top: 50%;
+//   left: 50%;
+//   transform: translate(-50%, -60%);
+//   width: min(680px, 90vw);
+//   aspect-ratio: 1 / 1;
+//   background: rgba(0, 0, 0, 0.35);
+//   clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+//   pointer-events: none;
+//   border-radius: 8px;
+// }
+
+// // ── Dot grid overlay ──────────────────────────────────
+// .hero__dot-grid {
+//   position: absolute;
+//   inset: 0;
+//   background-image: radial-gradient(circle, rgba(255,255,255,0.12) 1px, transparent 1px);
+//   background-size: 36px 36px;
+//   pointer-events: none;
+// }
 
 // ── Content ───────────────────────────────────────────
 .hero__content {
@@ -46,7 +53,7 @@
   text-align: center;
   width: 100%;
   max-width: 900px;
-  gap: 1.25rem;
+  gap: 30px;
 }
 
 .hero__title {
@@ -66,13 +73,26 @@
 }
 
 // ── Tab toggle ────────────────────────────────────────
+// .hero__tabs {
+//   display: flex;
+//   background-color: #1a1a1a;
+//   border-radius: 999px;
+//   padding: 4px;
+//   gap: 2px;
+//   margin-bottom: -0.5rem;
+// }
+
 .hero__tabs {
   display: flex;
-  background-color: #1a1a1a;
   border-radius: 999px;
-  padding: 4px;
-  gap: 2px;
-  margin-bottom: -0.5rem;
+  padding: 7px;
+  gap: 6px;
+  margin-bottom: -3.0rem;
+  z-index: 1;
+
+  background: rgba(0, 0, 0, 0.7); 
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
 }
 
 .hero__tab {
@@ -103,8 +123,8 @@
   display: flex;
   align-items: center;
   background-color: v.$white;
-  border-radius: 16px;
-  padding: 1.25rem 1.5rem;
+  border-radius: 20px;
+  padding: 1.65rem 1rem;
   width: 100%;
   max-width: 860px;
   gap: 0;
@@ -114,6 +134,7 @@
 .hero__search-field {
   display: flex;
   flex-direction: column;
+  justify-content: left;
   gap: 0.3rem;
   flex: 1;
   padding: 0 1.25rem;
@@ -128,6 +149,7 @@
   font-weight: 700;
   color: #111;
   letter-spacing: 0.01em;
+  // align-items: right;
 }
 
 .hero__search-input {
@@ -147,7 +169,7 @@
 .hero__search-divider {
   width: 1px;
   height: 40px;
-  background-color: #e0e0e0;
+  background-color: #888888;
   flex-shrink: 0;
 }
 

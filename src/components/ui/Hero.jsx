@@ -60,7 +60,6 @@ export default function Hero() {
 
   return (
     <section className="hero">
-      {/* Background image — place your image in /public e.g. /public/hero-bg.jpg */}
       <div className="hero__bg" aria-hidden="true">
         <Image
           src="/hero-bg.png"

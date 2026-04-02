@@ -64,3 +64,15 @@
     background-color: rgba(255, 255, 255, 0.06);
   }
 }
+
+// hero tab
+// @mixin glassmorphism(
+//   $bg: rgba(255, 255, 255, 0.08),
+//   $blur: 7px,
+//   $border: rgba(255, 255, 255, 0.12)
+// ) {
+//   background: $bg;
+//   backdrop-filter: blur($blur);
+//   -webkit-backdrop-filter: blur($blur);
+//   border: 1px solid $border;
+// }
