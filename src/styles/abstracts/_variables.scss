@@ -1,0 +1,31 @@
+// styles/abstracts/_variables.scss
+
+// ── Colors ────────────────────────────────────────────
+$bg-dark:         #0a0a0a;
+$bg-footer:       #2a2a2a;
+$bg-footer-bottom:#232323;
+$white:           #ffffff;
+$text-muted:      rgba(255, 255, 255, 0.6);
+$text-hover:      #ffffff;
+$accent:          #e8173a;
+$accent-hover:    #c8102f;
+$border:          rgba(255, 255, 255, 0.08);
+
+// ── Typography ────────────────────────────────────────
+$font-base:       inherit;
+$font-size-sm:    0.875rem;
+$font-size-xs:    0.8125rem;
+$font-size-base:  1rem;
+
+// ── Layout ────────────────────────────────────────────
+$header-height:   64px;
+$padding-x:       2.5rem;
+$padding-x-sm:    1.25rem;
+
+// ── Transitions ───────────────────────────────────────
+$transition:      200ms ease;
+
+// ── Breakpoints ───────────────────────────────────────
+$bp-md:           900px;
+$bp-sm:           480px;
+$bp-xs:           768px;

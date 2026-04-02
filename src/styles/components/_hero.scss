@@ -1,0 +1,243 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+// ── Section ───────────────────────────────────────────
+.hero {
+  position: relative;
+  min-height: calc(100vh - var(--header-height, 64px));
+  background-color: #333333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6rem v.$padding-x 8rem;
+}
+
+// ── Background triangle shape ─────────────────────────
+.hero__bg-shape {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  width: min(680px, 90vw);
+  aspect-ratio: 1 / 1;
+  background: rgba(0, 0, 0, 0.35);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  pointer-events: none;
+  border-radius: 8px;
+}
+
+// ── Dot grid overlay ──────────────────────────────────
+.hero__dot-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.12) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+}
+
+// ── Content ───────────────────────────────────────────
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+  gap: 1.25rem;
+}
+
+.hero__title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: v.$white;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero__subtitle {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 560px;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+// ── Tab toggle ────────────────────────────────────────
+.hero__tabs {
+  display: flex;
+  background-color: #1a1a1a;
+  border-radius: 999px;
+  padding: 4px;
+  gap: 2px;
+  margin-bottom: -0.5rem;
+}
+
+.hero__tab {
+  padding: 0.55rem 1.5rem;
+  border-radius: 999px;
+  font-size: v.$font-size-sm;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color v.$transition, color v.$transition;
+  white-space: nowrap;
+
+  &--active {
+    background-color: v.$white;
+    color: #1a1a1a;
+    font-weight: 600;
+  }
+
+  &:not(.hero__tab--active):hover {
+    color: v.$white;
+  }
+}
+
+// ── Search bar ────────────────────────────────────────
+.hero__search-bar {
+  display: flex;
+  align-items: center;
+  background-color: v.$white;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  width: 100%;
+  max-width: 860px;
+  gap: 0;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+}
+
+.hero__search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+  padding: 0 1.25rem;
+
+  &:first-child {
+    padding-left: 0.25rem;
+  }
+}
+
+.hero__search-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: 0.01em;
+}
+
+.hero__search-input {
+  background: none;
+  border: none;
+  outline: none;
+  font-size: v.$font-size-sm;
+  color: #555;
+  font-family: inherit;
+  width: 100%;
+
+  &::placeholder {
+    color: #aaa;
+  }
+}
+
+.hero__search-divider {
+  width: 1px;
+  height: 40px;
+  background-color: #e0e0e0;
+  flex-shrink: 0;
+}
+
+// ── Select ────────────────────────────────────────────
+.hero__select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hero__select {
+  appearance: none;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: v.$font-size-sm;
+  color: #333;
+  font-family: inherit;
+  cursor: pointer;
+  padding-right: 1.25rem;
+  width: 100%;
+}
+
+.hero__select-chevron {
+  position: absolute;
+  right: 0;
+  color: #555;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+// ── Search button ─────────────────────────────────────
+.hero__search-btn {
+  @include m.pill-btn(v.$accent, v.$white);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.75rem;
+  font-size: v.$font-size-sm;
+  font-weight: 600;
+  white-space: nowrap;
+  margin-left: 1rem;
+  flex-shrink: 0;
+
+  &:hover {
+    background-color: v.$accent-hover;
+    box-shadow: 0 4px 16px rgba(232, 23, 58, 0.4);
+  }
+}
+
+// ── Responsive ────────────────────────────────────────
+@include m.respond-to('md') {
+  .hero {
+    padding: 4rem v.$padding-x 6rem;
+  }
+
+  .hero__search-bar {
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-radius: 12px;
+  }
+
+  .hero__search-field {
+    flex: 1 1 160px;
+    padding: 0;
+  }
+
+  .hero__search-divider {
+    display: none;
+  }
+
+  .hero__search-btn {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+}
+
+@include m.respond-to('sm') {
+  .hero {
+    padding: 3rem v.$padding-x-sm 5rem;
+  }
+
+  .hero__tabs {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero__tab {
+    flex: 1;
+    text-align: center;
+  }
+}

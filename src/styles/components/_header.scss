@@ -1,0 +1,155 @@
+// styles/components/_header.scss
+
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background-color: v.$bg-dark;
+  @include m.flex-between;
+  padding: 0 v.$padding-x;
+  height: v.$header-height;
+  border-bottom: 1px solid v.$border;
+}
+
+.header__logo-text {
+  color: v.$white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.header__nav-link {
+  @include m.nav-link;
+  background: none;
+  border: none;
+}
+
+// ── Dropdown ──────────────────────────────────────────
+.header__dropdown {
+  position: relative;
+}
+
+.header__dropdown-trigger {
+  @include m.nav-link;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+
+  &--active {
+    color: v.$white;
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.header__chevron {
+  transition: transform v.$transition;
+  opacity: 0.7;
+
+  &--open {
+    transform: rotate(180deg);
+  }
+}
+
+.header__dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 180px;
+  background-color: #141414;
+  border: 1px solid v.$border;
+  border-radius: 8px;
+  padding: 0.4rem 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  animation: fadeSlideDown 180ms ease forwards;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 18px;
+    width: 9px;
+    height: 9px;
+    background: #141414;
+    border-left: 1px solid v.$border;
+    border-top: 1px solid v.$border;
+    transform: rotate(45deg);
+  }
+}
+
+.header__dropdown-item {
+  display: block;
+  padding: 0.55rem 1rem;
+  font-size: 0.84rem;
+  color: v.$text-muted;
+  transition: color v.$transition, background-color v.$transition;
+
+  &:hover {
+    color: v.$white;
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+}
+
+// ── Globe button ──────────────────────────────────────
+.header__globe-btn {
+  @include m.flex-center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 0 0.25rem;
+  color: v.$text-muted;
+  transition: color v.$transition, border-color v.$transition, background-color v.$transition;
+
+  &:hover {
+    color: v.$white;
+    border-color: rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+}
+
+// ── CTA ───────────────────────────────────────────────
+.header__cta {
+  @include m.pill-btn(v.$accent, v.$white);
+  font-size: v.$font-size-sm;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.5rem 1.25rem;
+  margin-left: 0.5rem;
+
+  &:hover {
+    background-color: v.$accent-hover;
+    box-shadow: 0 4px 16px rgba(v.$accent, 0.4);
+  }
+}
+
+// ── Animation ─────────────────────────────────────────
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ── Responsive ────────────────────────────────────────
+@include m.respond-to('xs') {
+  .header {
+    padding: 0 v.$padding-x-sm;
+  }
+
+  .header__nav-link:not(.header__dropdown-trigger),
+  .header__dropdown {
+    display: none;
+  }
+}

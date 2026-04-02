@@ -1,0 +1,66 @@
+// styles/abstracts/_mixins.scss
+
+@use 'variables' as v;
+
+// ── Responsive breakpoints ────────────────────────────
+@mixin respond-to($bp) {
+  @if $bp == 'md' {
+    @media (max-width: #{v.$bp-md}) { @content; }
+  } @else if $bp == 'sm' {
+    @media (max-width: #{v.$bp-sm}) { @content; }
+  } @else if $bp == 'xs' {
+    @media (max-width: #{v.$bp-xs}) { @content; }
+  }
+}
+
+// ── Flex helpers ──────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// ── Pill button ───────────────────────────────────────
+@mixin pill-btn($bg, $color) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $bg;
+  color: $color;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color v.$transition, transform v.$transition, box-shadow v.$transition;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ── Link reset ────────────────────────────────────────
+@mixin nav-link {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: v.$font-size-sm;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  transition: color v.$transition, background-color v.$transition;
+
+  &:hover {
+    color: v.$white;
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+}
